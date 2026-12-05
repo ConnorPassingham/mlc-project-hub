@@ -1,0 +1,4 @@
+# MLC Project Hub — demonstration
+Open index.html locally or upload index.html, style.css and app.js to a GitHub repository root. In Settings > Pages choose Deploy from a branch, main, / (root), Save. Availability depends on repository visibility and plan.
+
+This static prototype stores changes in browser localStorage, not a shared database. It has no authentication, real permissions, file uploads, AI or Drive connection. Approval buttons simulate a workflow only; change requests reset the status and do not preserve an audit trail. Reports are rule-based text drafts. No actual project files or photographs are included. Historical example descriptions should be replaced with fictional data before public hosting unless permission is confirmed. Never add API keys or confidential project files to a Pages site. For private testing use local files or authenticated hosting.
