@@ -6,3 +6,6 @@ Replace the existing app.js and style.css (or all repository files) with this re
 
 ## Version 0.4
 Replace index.html, app.js, style.css and add data/selections.js. Existing assets remain. Existing local records are retained and new seed records added by ID. Reset clears local changes. The register includes historical plumbing specifications and six sample finishes, filters, linked document records, simulated approvals, comments, deadlines and printable filtered lists. Attach PDFs locally through Documents & Plans; no PDFs or new product photos are bundled. No authentication, server, real AI or scheduled sending. Do not publish client information or the existing hero image without permission. Browser storage is device-specific. JavaScript syntax checked; browser interaction testing remains required.
+
+## Version 0.5
+UI refresh. Replace index.html, app.js, style.css and data/selections.js; retain assets. Existing browser storage keys are unchanged. Planned modules remain placeholders.
