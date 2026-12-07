@@ -9,3 +9,6 @@ Replace index.html, app.js, style.css and add data/selections.js. Existing asset
 
 ## Version 0.5
 UI refresh. Replace index.html, app.js, style.css and data/selections.js; retain assets. Existing browser storage keys are unchanged. Planned modules remain placeholders.
+
+## Version 6
+Upload all files including new site.js. Existing localStorage and PDF storage remain unchanged. Site attachments use a separate IndexedDB database. Sample entries are opt-in and illustrative. Reports remain manually generated, rule-based text drafts; attachment names are included, not file contents. No shared storage, authentication, AI or automatic delivery. Use only authorised or anonymised data on public GitHub Pages. Browser storage can be lost; do not use as the sole project record.
