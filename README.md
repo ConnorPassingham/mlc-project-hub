@@ -51,3 +51,32 @@ Uses the same localStorage and IndexedDB keys as v10. Proposed stays Proposed; M
 Validation: all JavaScript files passed Node syntax checking. The source was exercised using a mocked DOM test for seed data, status migration, record preservation, folder filtering, add/edit, release gating, history, report integration, outstanding actions and all 12 page render paths. Full browser interaction, visual layout and IndexedDB file-storage regression testing remain to be completed in your GitHub Pages preview.
 
 As before, this is a static prototype only: approvals, releases, participant names and files are local browser data, not shared access or live instructions. Do not publish private project information or the included historical photograph unless authorised. Production use requires secure access, shared data/storage and a verified audit trail.
+
+## Version 12 — central project photo gallery (post-meeting phase 2)
+
+Install the ZIP contents at the existing GitHub Pages repository root, including the new photos.js script. Export a private Version 11 backup first (Project Settings > Export backup). Keep the same site URL; do not reset demo data when updating.
+
+### What's new
+- A dedicated **Photos** page in the Construction navigation and an Overview tile.
+- Gallery albums: Site progress, Selections & finishes, Defects & issues, Reference & inspiration, Completion & handover, and General. Search by title, caption, filename, location, recorded-by name or linked record; filter by album, area, date range and relationship.
+- Upload up to 20 JPG, PNG or WebP images in one batch, up to 10 MB per file. HEIC is not supported; convert it before upload. The upload form accepts a shared caption, date, area, room or location, category, recorded-by name, optional links and reporting preference. Edit individual photo details after upload. Original bytes are retained, not compressed.
+- Photos can link to a site entry and/or a schedule selection. Site entry links use the same attachment ID; there is no second copy of the file. Follow links from the site timeline or selection detail to a filtered gallery, and open the linked record from a photo detail.
+- Existing site-entry image attachments are indexed into the gallery automatically using their original IDs. No re-upload is needed. PDFs stay in the documents/site workflow. Existing contractor report snapshots are intentionally excluded from the gallery to avoid duplicate copies.
+- Photo detail includes a larger preview, original file download, metadata editing and deletion. Removing a site entry detaches its photographs but preserves them in the gallery. Deleting a photo from the gallery removes its source file and associated site entry references; existing contractor report snapshot copies remain intact.
+- Newly generated reports copy photos marked for reporting. Existing site-linked images default to included; category Site progress defaults to included on new uploads, and other new categories default to excluded unless selected manually. Linked photos are matched to the report period using the site entry date; unlinked photos use the photo date. Each source photo is copied at most once per report. Existing reports are not rewritten.
+
+### Data and backup
+No new database/store is needed. Gallery metadata is kept in the same local project records (projectPhotos); original files are in the existing site attachment IndexedDB store. Existing report photo snapshots remain in their established store. The current JSON backup contains all three original binary stores, including gallery files, plus gallery metadata. Older Version 10/11 backups can still be restored and site photo records will be indexed when the application reloads. Restoring a backup replaces all project records and local files. Keep backups private. Gallery metadata and files are browser-local, not shared between Mark and other participants. No user permissions or live cloud storage have been introduced.
+
+### Test in your GitHub Pages preview
+1. Open Photos and confirm previously uploaded site photos appear without duplication.
+2. Upload several new JPG/PNG/WebP images. Verify category, location, caption, date and filters.
+3. Link a photo to a site entry and a selection; check that both records can open the filtered gallery and that the gallery can open both records.
+4. Edit one photo and download the original. Refresh to verify persistence.
+5. Create a contractor report for a date range including an opted-in gallery photo. Confirm it appears once. Mark another photo excluded and test a new report.
+6. Delete a test site entry and confirm the photos remain in Photos. Delete a test photo from the gallery and confirm that copies already saved in reports are unchanged.
+7. Export a new backup and verify existing selections, documents and reports remain intact.
+
+Validation: all JavaScript files pass Node syntax checks. A simulated browser DOM and in-memory binary-store test exercised all 13 page render paths, idempotent migration, legacy-record preservation, batch uploads and invalid-file rejection, edit/filter/link navigation, report photo copying and exclusions, deletion behavior, backup format/decoding and persistence. Full visual/browser interaction and actual IndexedDB tests remain to be performed on your GitHub Pages deployment.
+
+No changes to branding, CAN/RFI/discussion boards, or assisted document imports are made in this release. Do not publish private client information or the included historical photograph without permission.
