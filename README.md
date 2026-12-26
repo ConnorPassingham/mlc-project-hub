@@ -80,3 +80,37 @@ No new database/store is needed. Gallery metadata is kept in the same local proj
 Validation: all JavaScript files pass Node syntax checks. A simulated browser DOM and in-memory binary-store test exercised all 13 page render paths, idempotent migration, legacy-record preservation, batch uploads and invalid-file rejection, edit/filter/link navigation, report photo copying and exclusions, deletion behavior, backup format/decoding and persistence. Full visual/browser interaction and actual IndexedDB tests remain to be performed on your GitHub Pages deployment.
 
 No changes to branding, CAN/RFI/discussion boards, or assisted document imports are made in this release. Do not publish private client information or the included historical photograph without permission.
+
+## Version 13 — CANs and RFIs (post-meeting phase 3)
+
+Replace the existing repository files with this complete ZIP's contents at the repository root. Keep the existing GitHub Pages URL. Export a private Version 12 backup through Project Settings before updating. Do not reset the demo to install a new version.
+
+### Communication registers
+The former Communication & RFIs page is now **Communication**, with three independent tab views:
+- **CANs**: Draft → Issued → Acknowledged → Closed. Record preparer, recipient, notice details, type, external reference, due date, programme impact, other recipients and whether follow-up action is required. Record who acknowledged the notice, their response and a close-out note. Acknowledgement is required before closing. CAN terminology and this proposed workflow should be confirmed with Mark; these are local demonstration records, not formal contractual notices or transmitted instructions.
+- **RFIs**: Draft → Awaiting response → Under review → Resolved → Closed. Assign a responding party before issue, record their response, confirm a resolution, and close with a note. Request further clarification from Under review or Resolved; earlier responses and decisions remain in the activity history. Ordinary comments do not change the workflow.
+- **Discussions**: existing discussion, announcement and decision records remain accessible and can be created using the simple legacy register workflow. Full topic-based discussion boards, participant management and mood boards are deferred to Version 14.
+
+Each register has its own status counts, search, status/priority/area filters, clear workflow steps, and relevant action controls. Drafts can be edited or deleted; issued records are retained with activity history. CAN and RFI references have separate sequences. Existing references, IDs, history and reports are not renumbered or rewritten.
+
+### Linked information
+Select existing document, selection, programme, site entry, gallery photo or communication records from a searchable checkbox list. Open linked records directly from the communication detail. This is linking, not automatic extraction or independent file upload. Existing local attachments and photo references remain unchanged.
+
+### Contractor reports and dashboard
+The overview displays separate outstanding CAN and RFI lists and links directly to individual records. Both registers appear in combined outstanding actions and global search. New contractor reports retain the existing report section structure: RFI activity includes RFIs, and General discussion includes labelled CAN activity and discussion activity when relevant. Activity is based on the report period, plus still-open records issued within or before the period. Current status is a snapshot at generation, not an automatically reconstructed historic status. Drafts and new records issued after the report end date are excluded from those activity sections. Prior saved reports and their photo copies are unchanged.
+
+### Data and backups
+Uses the same browser storage key and the same backup format and binary stores as Version 12. Existing communication records are retained in place; no destructive migration is required. New counters are saved with project metadata. Restore replaces all local records and files. Keep backups private and export one before updating.
+
+### Suggested tests in GitHub Pages
+1. Open Communication and verify CANs, RFIs and Discussions tabs.
+2. Create a CAN (with a responsible recipient and optional linked photo or selection). Issue locally, acknowledge it, then close with a recorded outcome. Confirm earlier draft records remain accessible.
+3. Create an RFI, issue it, record a response, request clarification, confirm resolution and close it. Test an ordinary comment; it must not change the status.
+4. Search/filter by reference, subject, priority and status. Confirm a draft can be deleted and its reference is not reused.
+5. Open a linked record from the communication detail. Verify CAN and RFI outstanding records also appear on Overview and in global search.
+6. Generate a new report with a date range covering your new communication events. Check the RFI section and CAN activity under General discussion. Verify an existing issued report is unchanged.
+7. Refresh and check data persistence; confirm Version 12 Photos and the Version 11 selections workflow remain functional.
+
+Validation: all JavaScript files passed syntax checking. Simulated DOM and in-memory binary-store tests passed for all 13 modules, legacy-record preservation, separate reference sequences, draft validation, both workflows, clarification/reopening, links, reporting, search, samples, backup metadata and reload. The Version 12 photo regression suite also passed. Full browser visuals, actual IndexedDB and GitHub Pages deployment testing remain to be performed.
+
+Branding, full discussion boards, mood boards and external schedule/document imports are unchanged. This remains a local static prototype: there is no actual sending, login, authenticated recipient approval, legally formal issuance or cross-user sync. Do not publish confidential project information or the historical project image without authorisation.
