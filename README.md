@@ -24,3 +24,30 @@ Upload all files, including communication.js. Existing local storage key remains
 
 ## Version 10
 Adds local Health & Safety, Compliance & Inspections, Project Team, settings, combined actions, register search and JSON backup/restore (including the three existing IndexedDB file stores). Report generation captures current register snapshots; compliance appears under General discussion. Existing reports are not rewritten. Settings affect overview/header and reporting interval, not all legacy project labels. Forecast remains 14 days. Records are illustrative, not regulatory evidence. Role fields are descriptive only; no secure permissions. Links and search open registers, not individual records. Backups contain private data; keep offline. Restore replaces local data; export a backup first. No cross-device sync or actual notifications. Browser testing required.
+
+## Version 11 — selections and finishes (post-meeting phase 1)
+
+Replace the repository files with this ZIP's contents at the existing repository root (not inside another folder). Keep the same GitHub Pages URL. Before updating, use Project Settings > Export backup in Version 10 and save the JSON privately. Do not use Reset demo to install the update. Refresh after GitHub Pages finishes deploying.
+
+### Changes
+- Four phases: Proposed (grey), Discussion (blue), Approval (amber), Release (teal). Approval has an awaiting-decision and confirmed state within the same phase; a recorded approval is required before Release. The named person and recipient are local demo metadata, not authenticated signatures or actual notifications.
+- Schedule folders: Internal finishes, External finishes, Fixtures & fittings and Other / unclassified. Internal room and exterior element cards use actual record counts; empty suggested categories are for navigation and new entries, not invented specifications. Custom room/element names can be entered.
+- Add or edit individual selection records. Edit material/specification fields after Proposed only after confirming a return to Proposed. Change requests also return to Proposed and clear active approval/release, retaining local activity history.
+- Search and filter by schedule, location, item type, trade and phase; print the filtered register. Existing approval links, document links, report generation and outstanding-action summaries are retained.
+- No brand changes yet. Dedicated Photos, revised CAN/RFI/discussion boards, and assisted external imports are deliberately deferred to later releases.
+
+### Migration
+Uses the same localStorage and IndexedDB keys as v10. Proposed stays Proposed; MLC review maps to Discussion; Client approval maps to Approval (awaiting decision); Approved maps to Approval (confirmed); Released to trade maps to Release. Historical decision details are not invented. Migration adds an activity line once when a legacy status changes, preserving IDs and earlier history. Known case-study internal finishes and plumbing fixtures are classified; ambiguous items go to Other / unclassified and can be reassigned. Existing reports are not rewritten. A V10-format backup can still be restored through Project Settings; an older selection status will migrate on reload. Do not downgrade to V10 against migrated local data without restoring the pre-upgrade backup.
+
+### Acceptance checks
+1. Open Schedules & Selections; confirm the four folders and four phase counters.
+2. Choose External finishes > Roofing; add a test item. Refresh and verify the record remains.
+3. Move Proposed to Discussion, then Approval. Confirm that release is only available after an approval is confirmed.
+4. Confirm release to a named trade; verify in the selection history.
+5. Request a change; check the item returns to Proposed and earlier release remains in history.
+6. Open an existing finish and test editing, deadline, comment and the filtered print view.
+7. Verify the dashboard counts, existing reports and other registers still behave as expected.
+
+Validation: all JavaScript files passed Node syntax checking. The source was exercised using a mocked DOM test for seed data, status migration, record preservation, folder filtering, add/edit, release gating, history, report integration, outstanding actions and all 12 page render paths. Full browser interaction, visual layout and IndexedDB file-storage regression testing remain to be completed in your GitHub Pages preview.
+
+As before, this is a static prototype only: approvals, releases, participant names and files are local browser data, not shared access or live instructions. Do not publish private project information or the included historical photograph unless authorised. Production use requires secure access, shared data/storage and a verified audit trail.

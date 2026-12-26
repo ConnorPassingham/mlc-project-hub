@@ -13,3 +13,28 @@ body{background:#f4f2ed;font-size:14px}aside{width:250px;position:sticky;top:0;h
 .pg-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}.pg-legend{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pg-row{display:grid;grid-template-columns:2fr 1.2fr 1.3fr 1.5fr auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #e8e7e1}.pg-row small{display:block;margin-top:5px;color:#666}.pg-head{font-size:12px;font-weight:700;color:#666}.pg-track{height:9px;background:#eeeee9;border-radius:8px;overflow:hidden;margin-top:8px}.pg-track i{display:block;height:100%;border-radius:8px}.pg-grey{background:#9ca3af}.pg-blue{background:#537db5}.pg-red,.pg-danger{background:#a52b32}.pg-green{background:#43835c}.pg-overdue{color:#a52b32!important;font-weight:700}.tag[data-tone=red]{background:#f8e1e1;color:#9d2929}@media(max-width:900px){.pg-row{grid-template-columns:1fr 1fr;gap:10px}.pg-head{display:none}.pg-row button{justify-self:start}}
 /* Version 9 communication */
 .cm-tabs,.cm-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0}.cm-filters label{flex:1;min-width:140px}.cm-table{overflow-x:auto}.cm-row{display:grid;grid-template-columns:minmax(190px,2fr) minmax(120px,1fr) minmax(100px,1fr) minmax(125px,1fr) 70px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid #dfe2dd;min-width:680px}.cm-row small,.cm-row strong{display:block}.cm-head{font-size:12px;font-weight:600;color:#626b55}.cm-body{white-space:pre-wrap;overflow-wrap:anywhere}.cm-row .tag{justify-self:start}.cm-tabs button{min-height:40px}
+
+/* Version 11 — four-stage workflow and schedule folders. Existing MLC demo palette retained. */
+.sel-phase-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.sel-phase-card{background:#fff;color:var(--ink);border:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:16px;min-height:96px;border-radius:10px}
+.sel-phase-card.selected,.sel-folder.selected,.sel-subfolder.selected{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive);background:#f4f6ef}
+.sel-phase-label{display:flex;align-items:center;gap:8px;font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.sel-phase-card strong{font-size:27px;line-height:1.15}
+.sel-phase-dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:none;font-weight:bold}
+.tone-grey{background:#eceef0;color:#525b64}.tone-blue{background:#e5edf9;color:#315d9c}.tone-amber{background:#fff1d5;color:#80570e}.tone-teal{background:#ddf1ed;color:#17685e}
+.sel-folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:18px}
+.sel-folder{display:grid;grid-template-columns:25px minmax(0,1fr) 12px;align-items:center;gap:9px;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--border);min-height:82px;padding:13px}
+.sel-folder-icon{color:var(--olive)}.sel-folder strong,.sel-folder small{display:block;overflow-wrap:anywhere}.sel-folder small,.sel-subfolder small{color:#687067;font-size:12px;margin-top:4px}
+.sel-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}.sel-group-head h4{margin:0}
+.sel-subfolders{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.sel-subfolder{background:white;color:var(--ink);border:1px solid var(--border);text-align:left;min-height:60px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow-wrap:anywhere}
+.sel-filter{grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end}
+.sel-detail-panel{scroll-margin-top:16px}.sel-detail-panel .grid p{overflow-wrap:anywhere;margin-top:4px}
+.sel-detail-panel .grid{margin:14px 0}.sel-stages{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sel-stages .step:nth-child(4).current-stage b{background:#17685e}.sel-stages .step:nth-child(1).current-stage b{background:#525b64}
+.sel-stages .step.done b,.sel-stages .step.done:after{background:#17685e}
+.sel-decision{border:1px solid var(--border);border-radius:8px;padding:14px;background:#f9faf7}.sel-decision p{margin:8px 0}.sel-action{margin-top:12px}.sel-action form{max-width:520px;margin:0!important}
+.sel-release-note{color:#17685e;font-weight:600}.sel-disclosure{border:1px solid var(--border);border-radius:8px;padding:12px;margin:12px 0}.sel-disclosure summary{cursor:pointer;font-weight:600}.sel-history{overflow-wrap:anywhere;border-bottom:1px solid var(--border);padding:8px 0;margin:0}
+@media(max-width:850px){.sel-phase-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sel-folder-grid{grid-template-columns:1fr}.sel-phase-card{padding:10px}.sel-filter{grid-template-columns:1fr}.sel-subfolders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.sel-phase-summary,.sel-nav,.sel-filter{display:none!important}#sel-results .line{grid-template-columns:1fr auto}#sel-results .register-head{display:none}}
